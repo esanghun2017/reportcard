@@ -19,6 +19,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:-apple-system,Bli
 .wrap{max-width:860px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 14px calc(env(safe-area-inset-bottom) + 32px)}
 header h1{font-size:30px;font-weight:700;margin:4px 0 2px;letter-spacing:-.5px}
 .upd{color:var(--mut);font-size:13px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#ptr{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 6px);display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);font-size:12px;opacity:0;pointer-events:none;z-index:30}
+#ptr .spin{width:22px;height:22px;border:2.5px solid var(--line);border-top-color:var(--ok);border-radius:50%;transition:transform .1s linear}
+#ptr.busy .spin{animation:ptrspin .7s linear infinite;transition:none}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+body{overscroll-behavior-y:contain}
 .btn{border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:4px 12px;font:inherit;font-size:13px;cursor:pointer}
 .lead{background:var(--card);border-radius:16px;padding:14px 16px;margin:14px 0;font-size:16px;line-height:1.6}
 .toc{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
@@ -85,10 +90,11 @@ nav.tb button.on{color:var(--ok)}nav.tb button.on svg{stroke-width:2}
 </style>
 </head>
 <body>
+<div id="ptr"><div class="spin"></div><span id="ptr-t">당겨서 새로고침</span></div>
 <div class="wrap">
 <header>
   <h1>종목 성적표</h1>
-  <div class="upd"><span id="upd">불러오는 중…</span><button class="btn" id="reload">새로고침</button></div>
+  <div class="upd"><span id="upd">불러오는 중…</span></div>
 </header>
 <div class="lead" id="lead">—</div>
 <nav class="toc"><a href="#next">매수 우선순위</a><a href="#summary">종합 점수표</a><a href="#quant">퀀트 점수</a><a href="#fair">적정가</a><a href="#health">재무 건전성</a><a href="#risk">리스크</a><a href="#report">종목 리포트</a><a href="#lenses">세부 지표</a><a href="#method">계산 방법</a><a href="#defense">방어 등급</a></nav>
@@ -198,7 +204,7 @@ nav.tb button.on{color:var(--ok)}nav.tb button.on svg{stroke-width:2}
   <p class="note">2026년 12월 정리 · 과거 움직임을 바탕으로 한 판단이라 앞으로도 똑같다는 보장은 없어요. 숫자 공식이 아니라 직접 정한 기준이에요.</p>
 </section>
 
-<footer>종목 성적표 v2.0 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
+<footer>종목 성적표 v2.1 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
 </div>
 
 <script>
@@ -237,7 +243,7 @@ async function load(){
     S.extra=prices.filter(x=>!S.facts[x.t]).map(x=>x.t); /* e.g. FBTC: a bitcoin ETF, no company score, risk only */
     calcLive(prices);render();
     const now=new Date();$('upd').textContent='가격 '+now.toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'numeric',minute:'2-digit'})+' 기준 · Google Finance 지연 시세';
-  }catch(e){$('upd').innerHTML='<span class="err">불러오지 못했어요. 인터넷 연결을 확인하고 새로고침을 눌러 주세요.</span>';console.error(e);}
+  }catch(e){$('upd').innerHTML='<span class="err">불러오지 못했어요. 인터넷 연결을 확인하고 화면을 아래로 당겨 주세요.</span>';console.error(e);}
 }
 function calcLive(prices){
   const by=new Map(prices.map(p=>[p.t,p]));
@@ -418,7 +424,25 @@ function renderReport(){
   h+='</div></div>';
   el.innerHTML=h;$('sel').onchange=e=>{S.ticker=e.target.value;renderReport();};
 }
-$('reload').onclick=load;
+/* pull down to refresh */
+(function(){
+  const wrap=document.querySelector('.wrap'),ind=$('ptr'),txt=$('ptr-t'),spin=ind.querySelector('.spin');
+  const LIMIT=70;let y0=null,x0=0,pull=0,busy=false,vertical=null;
+  const top=()=>(window.scrollY||document.documentElement.scrollTop)<=0;
+  const paint=d=>{wrap.style.transform=d?'translateY('+d+'px)':'';ind.style.opacity=Math.min(1,d/LIMIT);
+    spin.style.transform='rotate('+(d*4)+'deg)';if(!busy)txt.textContent=d>=LIMIT?'놓으면 새로고침':'당겨서 새로고침';};
+  document.addEventListener('touchstart',e=>{if(busy||!top()||false){y0=null;return}
+    y0=e.touches[0].clientY;x0=e.touches[0].clientX;pull=0;vertical=null;wrap.style.transition='';},{passive:true});
+  document.addEventListener('touchmove',e=>{if(y0==null||busy)return;
+    const dy=e.touches[0].clientY-y0,dx=e.touches[0].clientX-x0;
+    if(vertical==null&&(Math.abs(dy)>6||Math.abs(dx)>6))vertical=Math.abs(dy)>Math.abs(dx);
+    if(!vertical||dy<=0||!top()){if(pull){pull=0;paint(0)}return}
+    e.preventDefault();pull=Math.min(dy*.5,120);paint(pull);},{passive:false});
+  document.addEventListener('touchend',async()=>{if(y0==null)return;y0=null;wrap.style.transition='transform .25s';
+    if(pull>=LIMIT){busy=true;paint(50);spin.style.transition='none';spin.style.transform='';ind.classList.add('busy');txt.textContent='업데이트 중…';
+      try{await load();}finally{busy=false;ind.classList.remove('busy');}}
+    pull=0;paint(0);requestAnimationFrame(()=>{spin.style.transition=''});},{passive:true});
+})();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
 load();
 </script>
