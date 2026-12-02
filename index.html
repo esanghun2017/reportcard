@@ -67,9 +67,9 @@ details summary{cursor:pointer;font-weight:600}
 details h3{font-size:15px;margin:12px 0 2px}details p{margin:0;color:var(--mut);font-size:14px}
 footer{color:var(--mut);font-size:12px;text-align:center;margin-top:18px;line-height:1.7}
 .err{color:var(--bad);font-size:14px}
-.gr{display:inline-block;min-width:28px;text-align:center;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}.gr.ok{background:var(--ok)}.gr.acc{background:var(--acc)}.gr.warn{background:var(--warn)}.gr.bad{background:var(--bad)}
-.gleg{font-size:12px;color:var(--mut);margin:6px 0 10px;line-height:2}.gleg .gi{display:inline-block;white-space:nowrap;margin-right:12px}
-.dg td.why{white-space:normal;min-width:220px;font-size:14px;line-height:1.45}
+.gr{display:inline-block;min-width:40px;box-sizing:border-box;text-align:center;padding:2px 8px;line-height:18px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}.gr.ok{background:var(--ok)}.gr.acc{background:var(--acc)}.gr.warn{background:var(--warn)}.gr.bad{background:var(--bad)}
+.gleg{display:flex;flex-wrap:wrap;gap:10px 14px;font-size:12px;color:var(--mut);margin:10px 0 14px}.gleg .gi{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dg td.g0{vertical-align:top;border-bottom:0}.dg tbody tr:not(.gc):not(:first-child) td.g0{border-top:1px solid var(--line)}.dg tbody tr:last-child td.g0{border-bottom:1px solid var(--line)}.dg td.why{white-space:normal;min-width:220px;font-size:14px;line-height:1.45}
 .dh{font-size:16px;margin:16px 0 4px}.dl{margin:0;padding-left:20px;font-size:14px;line-height:1.6}
 </style>
 </head>
@@ -157,26 +157,26 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:18px;line-he
   <p class="sub">주식시장이 크게 빠질 때 얼마나 덜 빠지고 얼마나 빨리 회복하는지로 매긴 등급이에요. 좋은 기업인지와는 다른 이야기예요. NVDA처럼 훌륭한 기업도 방어력은 낮을 수 있어요. 과거 하락장(2008 금융위기, 2020 코로나, 2022 금리 인상기)의 움직임과 사업 성격을 보고 정했어요.</p>
   <div class="gleg"><span class="gi"><span class="gr ok">A+ · A</span> 잘 버팀</span><span class="gi"><span class="gr acc">B+ · B</span> 보통</span><span class="gi"><span class="gr warn">C+ · C</span> 크게 빠짐</span><span class="gi"><span class="gr bad">D</span> 매우 크게 빠짐</span></div>
   <div class="tw"><table class="dg"><thead><tr><th>등급</th><th>종목</th><th>이유</th></tr></thead><tbody>
-<tr><td rowspan=1 style="vertical-align:top"><span class="gr ok">A+</span></td><td class="tk" onclick="goReport('JNJ')">JNJ</td><td class="why">약·의료기기 수요는 경기와 거의 상관없어요. AAA 신용등급에 60년 넘게 배당을 올렸고, 2022년 하락장에서도 거의 버텼어요.</td></tr>
-<tr><td rowspan=2 style="vertical-align:top"><span class="gr ok">A</span></td><td class="tk" onclick="goReport('COST')">COST</td><td class="why">불황일수록 창고형 매장으로 사람이 몰리고 연회비 수익이 안정적이에요. 주가가 비싸 가끔 크게 조정받는 게 흠이에요.</td></tr>
-<tr><td class="tk" onclick="goReport('ENB')">ENB</td><td class="why">파이프라인 사용료 구조라 유가가 떨어져도 수입이 크게 흔들리지 않아요. 유틸리티에 가깝고 높은 배당이 하락을 받쳐줘요.</td></tr>
-<tr><td rowspan=5 style="vertical-align:top"><span class="gr acc">B+</span></td><td class="tk" onclick="goReport('LLY')">LLY</td><td class="why">약은 경기를 타지 않지만, 비만약 기대가 주가에 많이 들어 있어 경쟁 소식 하나에 20~30% 빠질 수 있어요.</td></tr>
-<tr><td class="tk" onclick="goReport('V')">V</td><td class="why">결제 건수에서 수수료를 받는 구조라 신용 위험이 없어요. 소비가 줄면 조금 영향받는 정도예요.</td></tr>
-<tr><td class="tk" onclick="goReport('RY')">RY</td><td class="why">캐나다 은행은 과점 구조라 튼튼해요. 2008년에도 버텼지만, 금융위기 초반에는 은행주라 같이 빠져요.</td></tr>
-<tr><td class="tk" onclick="goReport('CNR')">CNR</td><td class="why">대체할 수 없는 철도망이에요. 불황에 물동량은 줄어도 가격 결정력으로 버텨요.</td></tr>
-<tr><td class="tk" onclick="goReport('LIN')">LIN</td><td class="why">산업용 가스는 장기 계약이라 수익이 꾸준해요. 소재 섹터 안에서 가장 방어적이에요.</td></tr>
-<tr><td rowspan=3 style="vertical-align:top"><span class="gr acc">B</span></td><td class="tk" onclick="goReport('MSFT')">MSFT</td><td class="why">불황에도 끊기 어려운 소프트웨어 구독이 바탕이에요. 그래도 기술주라 2022년에 약 30% 빠졌어요.</td></tr>
-<tr><td class="tk" onclick="goReport('JPM')">JPM</td><td class="why">미국 최고의 은행이지만, 금융위기 때는 은행주가 먼저 맞아요.</td></tr>
-<tr><td class="tk" onclick="goReport('TRI')">TRI</td><td class="why">법률·세무 정보 구독이라 수입은 안정적이에요. 주가가 비싸서 하락장에선 평가가 낮아질 수 있어요.</td></tr>
-<tr><td rowspan=4 style="vertical-align:top"><span class="gr warn">C+</span></td><td class="tk" onclick="goReport('GOOGL')">GOOGL</td><td class="why">광고 수입은 경기가 나빠지면 바로 줄어요. 2022년에 약 40% 빠졌어요.</td></tr>
-<tr><td class="tk" onclick="goReport('CNQ')">CNQ</td><td class="why">유가에 직접 묶여 있어 2020년에 크게 빠졌어요. 원가가 낮고 배당이 강해 회복은 빠른 편이에요.</td></tr>
-<tr><td class="tk" onclick="goReport('WPM')">WPM</td><td class="why">금값이 버티면 방어가 되지만, 폭락 초기엔 금 관련주도 같이 팔려요. 광산을 직접 운영하지 않는 스트리밍 구조라 AEM보다 덜 흔들려요.</td></tr>
-<tr><td class="tk" onclick="goReport('ATRL')">ATRL</td><td class="why">엔지니어링·건설은 경기를 타요. 다만 정부 인프라 계약 비중이 커서 C까지는 아니에요.</td></tr>
-<tr><td rowspan=3 style="vertical-align:top"><span class="gr warn">C</span></td><td class="tk" onclick="goReport('AMZN')">AMZN</td><td class="why">소매는 소비 위축에, AWS는 기업 IT 예산 축소에 영향받아요. 2022년에 약 50% 빠졌어요.</td></tr>
-<tr><td class="tk" onclick="goReport('NVDA')">NVDA</td><td class="why">AI 기대가 꺾이면 가장 먼저, 가장 크게 빠져요. 2022년에 약 50% 빠졌어요.</td></tr>
-<tr><td class="tk" onclick="goReport('AEM')">AEM</td><td class="why">금광회사라 금값 변동이 2~3배로 커져요. 금이 10% 빠지면 20~30% 빠질 수 있어요.</td></tr>
-<tr><td rowspan=2 style="vertical-align:top"><span class="gr bad">D</span></td><td class="tk" onclick="goReport('TSLA')">TSLA</td><td class="why">고평가에 배당이 없고 변동성이 극단적이에요. 2022년에 약 65% 빠졌어요.</td></tr>
-<tr><td style="font-weight:600">FBTC</td><td class="why">비트코인은 위기 때 안전자산처럼 움직이지 않았어요. 2022년에 약 65% 빠졌어요.</td></tr>
+<tr><td class="g0"><span class="gr ok">A+</span></td><td class="tk" onclick="goReport('JNJ')">JNJ</td><td class="why">약·의료기기 수요는 경기와 거의 상관없어요. AAA 신용등급에 60년 넘게 배당을 올렸고, 2022년 하락장에서도 거의 버텼어요.</td></tr>
+<tr><td class="g0"><span class="gr ok">A</span></td><td class="tk" onclick="goReport('COST')">COST</td><td class="why">불황일수록 창고형 매장으로 사람이 몰리고 연회비 수익이 안정적이에요. 주가가 비싸 가끔 크게 조정받는 게 흠이에요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('ENB')">ENB</td><td class="why">파이프라인 사용료 구조라 유가가 떨어져도 수입이 크게 흔들리지 않아요. 유틸리티에 가깝고 높은 배당이 하락을 받쳐줘요.</td></tr>
+<tr><td class="g0"><span class="gr acc">B+</span></td><td class="tk" onclick="goReport('LLY')">LLY</td><td class="why">약은 경기를 타지 않지만, 비만약 기대가 주가에 많이 들어 있어 경쟁 소식 하나에 20~30% 빠질 수 있어요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('V')">V</td><td class="why">결제 건수에서 수수료를 받는 구조라 신용 위험이 없어요. 소비가 줄면 조금 영향받는 정도예요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('RY')">RY</td><td class="why">캐나다 은행은 과점 구조라 튼튼해요. 2008년에도 버텼지만, 금융위기 초반에는 은행주라 같이 빠져요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('CNR')">CNR</td><td class="why">대체할 수 없는 철도망이에요. 불황에 물동량은 줄어도 가격 결정력으로 버텨요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('LIN')">LIN</td><td class="why">산업용 가스는 장기 계약이라 수익이 꾸준해요. 소재 섹터 안에서 가장 방어적이에요.</td></tr>
+<tr><td class="g0"><span class="gr acc">B</span></td><td class="tk" onclick="goReport('MSFT')">MSFT</td><td class="why">불황에도 끊기 어려운 소프트웨어 구독이 바탕이에요. 그래도 기술주라 2022년에 약 30% 빠졌어요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('JPM')">JPM</td><td class="why">미국 최고의 은행이지만, 금융위기 때는 은행주가 먼저 맞아요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('TRI')">TRI</td><td class="why">법률·세무 정보 구독이라 수입은 안정적이에요. 주가가 비싸서 하락장에선 평가가 낮아질 수 있어요.</td></tr>
+<tr><td class="g0"><span class="gr warn">C+</span></td><td class="tk" onclick="goReport('GOOGL')">GOOGL</td><td class="why">광고 수입은 경기가 나빠지면 바로 줄어요. 2022년에 약 40% 빠졌어요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('CNQ')">CNQ</td><td class="why">유가에 직접 묶여 있어 2020년에 크게 빠졌어요. 원가가 낮고 배당이 강해 회복은 빠른 편이에요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('WPM')">WPM</td><td class="why">금값이 버티면 방어가 되지만, 폭락 초기엔 금 관련주도 같이 팔려요. 광산을 직접 운영하지 않는 스트리밍 구조라 AEM보다 덜 흔들려요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('ATRL')">ATRL</td><td class="why">엔지니어링·건설은 경기를 타요. 다만 정부 인프라 계약 비중이 커서 C까지는 아니에요.</td></tr>
+<tr><td class="g0"><span class="gr warn">C</span></td><td class="tk" onclick="goReport('AMZN')">AMZN</td><td class="why">소매는 소비 위축에, AWS는 기업 IT 예산 축소에 영향받아요. 2022년에 약 50% 빠졌어요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('NVDA')">NVDA</td><td class="why">AI 기대가 꺾이면 가장 먼저, 가장 크게 빠져요. 2022년에 약 50% 빠졌어요.</td></tr>
+<tr class="gc"><td class="g0"></td><td class="tk" onclick="goReport('AEM')">AEM</td><td class="why">금광회사라 금값 변동이 2~3배로 커져요. 금이 10% 빠지면 20~30% 빠질 수 있어요.</td></tr>
+<tr><td class="g0"><span class="gr bad">D</span></td><td class="tk" onclick="goReport('TSLA')">TSLA</td><td class="why">고평가에 배당이 없고 변동성이 극단적이에요. 2022년에 약 65% 빠졌어요.</td></tr>
+<tr class="gc"><td class="g0"></td><td style="font-weight:600">FBTC</td><td class="why">비트코인은 위기 때 안전자산처럼 움직이지 않았어요. 2022년에 약 65% 빠졌어요.</td></tr>
   </tbody></table></div>
   <h3 class="dh">읽는 법</h3>
   <ul class="dl">
@@ -187,7 +187,7 @@ footer{color:var(--mut);font-size:12px;text-align:center;margin-top:18px;line-he
   <p class="note">2026년 12월 정리 · 과거 움직임을 바탕으로 한 판단이라 앞으로도 똑같다는 보장은 없어요. 숫자 공식이 아니라 직접 정한 기준이에요.</p>
 </section>
 
-<footer>종목 성적표 v1.9 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
+<footer>종목 성적표 v1.9.1 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
 </div>
 
 <script>
