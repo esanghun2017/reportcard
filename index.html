@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -87,7 +87,10 @@ nav.tb{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(249,249
 nav.tb button{flex:1;background:none;border:none;color:#999;font-family:inherit;font-size:10.5px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 0 4px;cursor:pointer}
 nav.tb svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 nav.tb button.on{color:var(--ok)}nav.tb button.on svg{stroke-width:2}
+/* no pinch zoom */
+html,body,*{touch-action:pan-x pan-y}
 </style>
+<script>["gesturestart","gesturechange","gestureend"].forEach(function(e){document.addEventListener(e,function(ev){ev.preventDefault();},{passive:false});});document.addEventListener("touchmove",function(ev){if(ev.touches&&ev.touches.length>1)ev.preventDefault();},{passive:false});</script>
 </head>
 <body>
 <div id="ptr"><div class="spin"></div><span id="ptr-t">당겨서 새로고침</span></div>
