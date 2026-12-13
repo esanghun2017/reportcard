@@ -233,7 +233,7 @@ html,body,*{touch-action:pan-x pan-y}
   <p class="note">2026년 12월 정리 · 과거 움직임을 바탕으로 한 판단이라 앞으로도 똑같다는 보장은 없어요. 숫자 공식이 아니라 직접 정한 기준이에요.</p>
 </section>
 
-<footer>종목 성적표 v2.9 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
+<footer>종목 성적표 v2.10 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
 </div>
 
 <script>
@@ -580,6 +580,11 @@ load();
  sh.addEventListener('touchend',()=>{if(y0==null)return;sh.style.transition='';y0=null;if(dy>90)close();else sh.style.transform='';});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
 })();
+</script>
+<script>
+/* v2.10: home-screen app checks for a newer version on open and reloads itself */
+(function(){var V='2.10';function chk(){try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=t.match(/종목 성적표 v(\d+\.\d+)/);if(m&&m[1]!==V){var k='rc_rl_'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]);}}}).catch(function(){});}catch(e){}}
+chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});})();
 </script>
 </body>
 </html>
