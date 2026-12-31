@@ -89,8 +89,8 @@ nav.tb button.on{color:var(--ok)}nav.tb button.on svg{stroke-width:2}
 /* header info button + method sheet */
 header .hrow{display:flex;align-items:center;gap:10px}
 header .hrow h1{flex:1}
-.ib{position:relative;width:20px;height:20px;border-radius:50%;border:1.3px solid var(--mut);color:var(--mut);background:none;padding:0;display:flex;align-items:center;justify-content:center;font:600 13px/1 Georgia,serif;font-style:italic;cursor:pointer}
-.ib::after{content:"";position:absolute;inset:-12px}
+.ib{position:relative;width:30px;height:30px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ib::after{content:"";position:absolute;inset:-7px}
 #shBack{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
 #sheet{position:fixed;left:0;right:0;bottom:0;max-width:860px;margin:0 auto;height:86vh;background:var(--card);border-radius:20px 20px 0 0;z-index:41;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
 body.sh #shBack{opacity:1;pointer-events:auto}body.sh #sheet{transform:none}body.sh{overflow:hidden}
@@ -133,7 +133,7 @@ th,.tw th:first-child{background:none!important;color:#3A3A3C!important;font-wei
 <div id="ptr"><div class="spin"></div><span id="ptr-t">당겨서 새로고침</span></div>
 <div class="wrap">
 <header>
-  <div class="hrow"><h1>종목 성적표</h1><button class="ib" id="ib" aria-label="점수 계산 방법">i</button></div>
+  <div class="hrow"><h1>종목 성적표</h1><button class="ib" id="ib" aria-label="점수 계산 방법"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#8A6A12" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#FFD54A" d="M9 17.5h6M10 20.5h4M8.8 14.8C7 13.6 6 11.7 6 9.500a6 6 0 0 1 12 0c0 2.200-1 4.100-2.800 5.300-.5.35-.7.8-.7 1.300V17.500h-5v-1.400c0-.5-.2-.95-.7-1.300z"/></svg></button></div>
   <div class="upd"><span id="upd">불러오는 중…</span></div>
 </header>
 <div class="lead" id="lead">—</div>
@@ -236,7 +236,7 @@ th,.tw th:first-child{background:none!important;color:#3A3A3C!important;font-wei
   <p class="note">2026년 12월 정리 · 과거 움직임을 바탕으로 한 판단이라 앞으로도 똑같다는 보장은 없어요. 숫자 공식이 아니라 직접 정한 기준이에요.</p>
 </section>
 
-<footer>종목 성적표 v2.11 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
+<footer>종목 성적표 v2.12 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
 </div>
 
 <script>
@@ -566,7 +566,7 @@ load();
  document.getElementById('vTop').innerHTML=`<div class="vtop"><div style="font-size:13px;color:var(--mut)">보유 종목 평균 체력</div><div style="display:flex;align-items:baseline;gap:8px;margin:2px 0 8px"><span class="big ${tcl(A)}">${Math.round(A)}</span><span class="${tcl(A)}" style="font-weight:600">${lab(A)}</span></div>${N.map((n,i)=>bar(n,avg(K[i]))).join('')}</div>`;
  document.getElementById('vList').innerHTML=R.map((x,i)=>`<div class="vr${i===0?' open':''}"><div class="h"><span class="tk2">${x.t}</span><div class="vbar"><i style="width:${Math.round(x.q)}%;background:${col(x.q)}"></i></div><span class="sc2 ${tcl(x.q)}">${Math.round(x.q)}</span></div><div class="dt">${N.map((n,j)=>bar(n,x[K[j]])).join('')}<div class="why">${x.w}</div></div></div>`).join('');
  document.getElementById('vList').addEventListener('click',e=>{const r=e.target.closest('.vr');if(r)r.classList.toggle('open');});
- document.getElementById('vNote').textContent='평균은 비중을 넣지 않은 단순 평균이에요. 2026년 12월 기준 · 계산법은 위 ⓘ에서 볼 수 있어요.';
+ document.getElementById('vNote').textContent='평균은 비중을 넣지 않은 단순 평균이에요. 2026년 12월 기준 · 계산법은 위 전구에서 볼 수 있어요.';
 
  /* method sheet */
  const TG={home:'가격',price:'가격',safe:'안전',vital:'체력',stock:'기타'};
@@ -586,7 +586,7 @@ load();
 </script>
 <script>
 /* v2.10: home-screen app checks for a newer version on open and reloads itself */
-(function(){var V='2.11';function chk(){try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=t.match(/종목 성적표 v(\d+\.\d+)/);if(m&&m[1]!==V){var k='rc_rl_'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]);}}}).catch(function(){});}catch(e){}}
+(function(){var V='2.12';function chk(){try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=t.match(/종목 성적표 v(\d+\.\d+)/);if(m&&m[1]!==V){var k='rc_rl_'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]);}}}).catch(function(){});}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});})();
 </script>
 </body>
