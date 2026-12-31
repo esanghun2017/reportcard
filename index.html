@@ -91,9 +91,9 @@ header .hrow{display:flex;align-items:center;gap:10px}
 header .hrow h1{flex:1}
 .ib{position:relative;width:30px;height:30px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ib::after{content:"";position:absolute;inset:-7px}
-#shBack{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:40;opacity:0;pointer-events:none;transition:opacity .25s}
+/* no full-screen dark layer: iOS tints the status bar with it and keeps the tint after closing */
 #sheet{position:fixed;left:0;right:0;bottom:0;max-width:860px;margin:0 auto;height:86vh;background:var(--card);border-radius:20px 20px 0 0;z-index:41;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
-body.sh #shBack{opacity:1;pointer-events:auto}body.sh #sheet{transform:none}body.sh{overflow:hidden}
+body.sh #sheet{transform:none;box-shadow:0 -6px 36px rgba(0,0,0,.28)}body.sh{overflow:hidden;cursor:pointer}
 #sheet .grab{width:36px;height:5px;border-radius:3px;background:var(--bar);margin:8px auto 6px;flex:none}
 #sheet .shd{display:flex;align-items:center;padding:4px 18px 8px;flex:none}
 #sheet .shd b{font-size:20px;font-weight:700;flex:1;letter-spacing:-.3px}
@@ -236,7 +236,7 @@ th,.tw th:first-child{background:none!important;color:#3A3A3C!important;font-wei
   <p class="note">2026년 12월 정리 · 과거 움직임을 바탕으로 한 판단이라 앞으로도 똑같다는 보장은 없어요. 숫자 공식이 아니라 직접 정한 기준이에요.</p>
 </section>
 
-<footer>종목 성적표 v2.12 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
+<footer>종목 성적표 v2.13 · 실적 자료는 분기마다(2·5·8·11월 20일) 갱신돼요<br>참고용 정보이며 투자 조언이 아니에요</footer>
 </div>
 
 <script>
@@ -478,7 +478,6 @@ function renderReport(){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load();});
 load();
 </script>
-<div id="shBack"></div>
 <div id="sheet" role="dialog" aria-label="점수 계산 방법">
   <div class="grab"></div>
   <div class="shd"><b>점수 계산 방법</b><button class="x" id="shX" aria-label="닫기">✕</button></div>
@@ -575,7 +574,8 @@ load();
  function close(){document.body.classList.remove('sh');const sh=document.getElementById('sheet');sh.style.transform='';}
  document.getElementById('ib').addEventListener('click',open);
  document.getElementById('shX').addEventListener('click',close);
- document.getElementById('shBack').addEventListener('click',close);
+ /* tap anywhere outside the sheet closes it, without pressing what is underneath */
+ document.addEventListener('click',e=>{if(document.body.classList.contains('sh')&&!e.target.closest('#sheet')){e.preventDefault();e.stopPropagation();close();}},true);
  document.getElementById('segs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)seg(b.dataset.g);});
  const sh=document.getElementById('sheet'),body=document.getElementById('shb');let y0=null,dy=0;
  sh.addEventListener('touchstart',e=>{if(body.contains(e.target)&&body.scrollTop>0){y0=null;return;}y0=e.touches[0].clientY;dy=0;sh.style.transition='none';},{passive:true});
@@ -586,7 +586,7 @@ load();
 </script>
 <script>
 /* v2.10: home-screen app checks for a newer version on open and reloads itself */
-(function(){var V='2.12';function chk(){try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=t.match(/종목 성적표 v(\d+\.\d+)/);if(m&&m[1]!==V){var k='rc_rl_'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]);}}}).catch(function(){});}catch(e){}}
+(function(){var V='2.13';function chk(){try{fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'}).then(function(r){return r.text();}).then(function(t){var m=t.match(/종목 성적표 v(\d+\.\d+)/);if(m&&m[1]!==V){var k='rc_rl_'+m[1];if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,'1');location.replace(location.pathname+'?v='+m[1]);}}}).catch(function(){});}catch(e){}}
 chk();document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk();});})();
 </script>
 </body>
